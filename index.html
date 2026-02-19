@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Namratha Pandilla | Data Analyst Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <style>
+        :root { 
+            --bg: #0a0e1a; 
+            --text: #ffffff; 
+            --accent: #00d4ff; 
+            --secondary: #a0a0a0;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            --card-bg: rgba(20, 25, 45, 0.9);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: var(--bg); 
+            color: var(--text); 
+            line-height: 1.7; 
+            overflow-x: hidden;
+        }
+
+        /* LOADING SCREEN */
+        .loader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: var(--gradient); z-index: 9999; display: flex; align-items: center; justify-content: center;
+        }
+        .loader::after {
+            content: ''; width: 60px; height: 60px; border: 4px solid rgba(255,255,255,0.3); 
+            border-top: 4px solid var(--accent); border-radius: 50%; animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* PARTICLE BACKGROUND */
+        #particles-js { position: fixed; width: 100%; height: 100%; z-index: -1; }
+        .content-overlay { position: relative; z-index: 1; }
+
+        /* NAVIGATION */
+        nav { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 15px 8%; background: var(--card-bg); position: sticky; top: 0; z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(20px); 
+        }
+        .logo { font-weight: 800; font-size: 24px; letter-spacing: -1px; background: var(--gradient); 
+                -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        
+        .nav-main { display: flex; align-items: center; gap: 30px; }
+        .nav-main a { text-decoration: none; color: var(--text); font-size: 14px; font-weight: 500; 
+                      text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s ease; position: relative; }
+        .nav-main a:hover { color: var(--accent); }
+        .nav-main a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 50%; 
+                             background: var(--gradient); transition: all 0.3s ease; transform: translateX(-50%); }
+        .nav-main a:hover::after { width: 100%; }
+
+        .nav-social { display: flex; align-items: center; gap: 10px; }
+        .btn-social { padding: 8px 16px; border-radius: 25px; font-size: 12px !important; display: flex; align-items: center; 
+                     gap: 6px; color: white !important; text-decoration: none; transition: all 0.3s ease; font-weight: 500; }
+        .btn-github { background: linear-gradient(45deg, #333, #555); }
+        .btn-linkedin { background: linear-gradient(45deg, #0077b5, #00a0dc); }
+        .btn-hackerrank { background: linear-gradient(45deg, #2ec866, #27ae60); }
+        .btn-social:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,212,255,0.4); }
+
+        /* HERO */
+        #home-hero {
+            min-height: 80vh; display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            color: white; text-align: center; padding: 0 20px; position: relative;
+        }
+        .hero-profile { 
+            width: 240px; height: 240px; border-radius: 50%; border: 6px solid rgba(255,255,255,0.4); 
+            margin-bottom: 40px; 
+            background: 
+                linear-gradient(45deg, rgba(0,212,255,0.1), rgba(102,126,234,0.1)),
+                url('https://drive.google.com/uc?export=view&id=1nEBBW6g58qzrB35dCBuppQQhNDO9C0jB') center/cover no-repeat;
+            box-shadow: 0 0 50px rgba(0,212,255,0.6); 
+            display: flex; align-items: center; justify-content: center; 
+            animation: pulse 3s infinite;
+        }
+        @keyframes pulse { 0%, 100% { box-shadow: 0 0 30px rgba(0,212,255,0.5); } 50% { box-shadow: 0 0 50px rgba(0,212,255,0.8); } }
+        #home-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(48px, 8vw, 72px); margin: 0 0 20px 0; }
+        #home-hero p { font-size: clamp(18px, 3vw, 24px); opacity: 0.95; max-width: 600px; }
+
+        /* SECTIONS */
+        section { padding: 100px 0; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 3px; color: var(--accent); 
+             margin-bottom: 60px; position: relative; padding-bottom: 20px; font-weight: 500; text-align: center; }
+        h2::after { content: ''; position: absolute; bottom: 0; left: 50%; width: 80px; height: 4px; 
+                   background: var(--gradient); border-radius: 2px; transform: translateX(-50%); }
+
+        /* NUTSHELL - WITH WORDCLOUD IMAGE */
+        .nutshell-section { background: linear-gradient(135deg, rgba(20,25,45,0.8), rgba(10,14,26,0.9)); }
+        .nutshell-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 80px; align-items: start; }
+        .nutshell-image { 
+            width: 100%; max-width: 420px; height: 420px; 
+            background: 
+                linear-gradient(45deg, rgba(0,212,255,0.2), rgba(102,126,234,0.2)),
+                url('https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80') center/cover no-repeat;
+            border-radius: 25px; 
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5); 
+            animation: float 6s ease-in-out infinite;
+            position: relative; 
+            overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+            border: 3px solid rgba(255,255,255,0.1);
+        }
+        .nutshell-image::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(45deg, rgba(0,212,255,0.15), rgba(102,126,234,0.15));
+            opacity: 0; transition: opacity 0.3s ease; border-radius: 25px;
+        }
+        .nutshell-image:hover::before { opacity: 1; }
+        .nutshell-image i { font-size: 120px; opacity: 0.3; color: white; z-index: 2; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .nutshell-text { font-size: 18px; line-height: 1.9; color: #b0b8d9; }
+        .nutshell-text strong { color: var(--text); }
+        .cta-button { display: inline-block; margin-top: 30px; background: var(--gradient); color: white;
+            padding: 18px 50px; border-radius: 50px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; }
+        .cta-button:hover { transform: translateY(-3px); box-shadow: 0 20px 40px rgba(102,126,234,0.5); }
+
+        /* EXPERIENCE */
+        .experience-grid { display: grid; gap: 40px; margin-top: 40px; }
+        .job-card { display: flex; gap: 35px; padding: 40px; background: var(--card-bg); border-radius: 25px; 
+            border: 1px solid rgba(255,255,255,0.1); transition: all 0.4s ease; position: relative; overflow: hidden; }
+        .job-card::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; 
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent); transition: left 0.6s; }
+        .job-card:hover::before { left: 100%; }
+        .job-card:hover { transform: translateY(-15px); box-shadow: 0 30px 80px rgba(0,212,255,0.3); }
+        .job-logo { width: 140px; height: 140px; border-radius: 20px; object-fit: cover; box-shadow: 0 15px 40px rgba(0,0,0,0.3); flex-shrink: 0; }
+        .job-content h3 { font-size: 26px; margin-bottom: 15px; background: var(--gradient); 
+                         -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .company-name { color: var(--accent); font-weight: 600; font-size: 18px; display: block; margin-bottom: 20px; }
+        .job-date { color: var(--secondary); font-size: 14px; display: block; margin-bottom: 20px; }
+        .job-bullets { list-style: none; }
+        .job-bullets li { padding: 8px 0; position: relative; padding-left: 25px; }
+        .job-bullets li::before { content: '▹'; position: absolute; left: 0; color: var(--accent); font-weight: bold; }
+
+        /* PROJECTS */
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; margin-top: 40px; }
+        .project-card { background: var(--card-bg); border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); 
+                       transition: all 0.4s ease; position: relative; }
+        .project-card:hover { transform: translateY(-10px); box-shadow: 0 25px 70px rgba(0,212,255,0.3); }
+        .project-image { height: 200px; background: linear-gradient(45deg, var(--accent), #667eea); display: flex; align-items: center; 
+                        justify-content: center; font-size: 48px; color: white; }
+        .project-content { padding: 30px; }
+        .project-tech { font-size: 14px; color: var(--accent); margin-bottom: 15px; font-weight: 500; }
+
+        /* SKILLS */
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px; }
+        .skill-item { padding: 30px; background: var(--card-bg); border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); }
+        .skill-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .skill-name { font-weight: 600; font-size: 18px; }
+        .skill-bar { height: 8px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; }
+        .skill-progress { height: 100%; background: var(--gradient); border-radius: 10px; transition: width 2s ease; width: 0; }
+        .skill-item.animate .skill-progress { width: var(--progress); }
+
+        /* CONTACT */
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 40px; }
+        .contact-card { padding: 40px; background: var(--card-bg); border-radius: 25px; border: 1px solid rgba(255,255,255,0.1); 
+                       text-align: center; transition: all 0.3s ease; }
+        .contact-card:hover { transform: translateY(-10px); box-shadow: 0 20px 60px rgba(0,212,255,0.2); }
+        .contact-icon { font-size: 48px; color: var(--accent); margin-bottom: 20px; display: block; animation: bounce 2s infinite; }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } 60% { transform: translateY(-5px); } }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            nav { padding: 15px 5%; flex-wrap: wrap; }
+            .nav-main { gap: 15px; }
+            .nutshell-grid { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+            .job-card { flex-direction: column; text-align: center; }
+            .job-logo { width: 120px; height: 120px; }
+            .hero-profile { width: 200px; height: 200px; }
+            .nutshell-image { height: 300px; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- LOADING SCREEN -->
+    <div class="loader" id="loader"></div>
+
+    <!-- PARTICLE BACKGROUND -->
+    <div id="particles-js"></div>
+    <div class="content-overlay">
+
+        <!-- NAVIGATION -->
+        <nav>
+            <div class="logo">VPN</div>
+            <div class="nav-main">
+                <a href="#home">Home</a>
+                <a href="#nutshell">About</a>
+                <a href="#experience">Experience</a>
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="nav-social">
+                <a href="https://github.com/namrathapandilla" target="_blank" class="btn-social btn-github"><i class="fab fa-github"></i> GitHub</a>
+                <a href="https://www.linkedin.com/in/namratha-reddy-pandilla-a1452a234/" target="_blank" class="btn-social btn-linkedin"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                <a href="https://www.hackerrank.com/profile/namrathapandilla" target="_blank" class="btn-social btn-hackerrank"><i class="fab fa-hackerrank"></i> HackerRank</a>
+            </div>
+        </nav>
+
+        <!-- HERO -->
+        <section id="home" class="container">
+            <div id="home-hero">
+                <div class="hero-profile">
+                    <i class="fas fa-user-circle" style="font-size: 90px; opacity: 0.3; color: white;"></i>
+                </div>
+                <h1>Namratha Pandilla</h1>
+                <p>Analytical Data Analyst | 1.5 Years Experience | SQL • Power BI • Excel</p>
+            </div>
+        </section>
+
+        <!-- NUTSHELL SECTION - WITH WORDCLOUD IMAGE -->
+        <section id="nutshell" class="nutshell-section container">
+            <h1 class="nutshell-title" style="color: white; text-align: center; font-family: 'Playfair Display', serif; font-size: 2.5em; margin-bottom: 20px;">Namratha in a Nutshell</h1>
+            <div class="nutshell-grid">
+                <!-- LEFT SIDE - WORDCLOUD IMAGE -->
+                <div class="nutshell-image">
+                    <i class="fas fa-user" style="font-size: 120px; opacity: 0.3; color: white;"></i>
+                </div>
+                
+                <!-- RIGHT SIDE - TEXT -->
+                <div class="nutshell-text">
+                    <p>I am a <strong>data analyst</strong> with a passion for storytelling. I believe that <strong>words and data</strong> are the two most powerful tools to change the world.</p>
+                    <p>Most of my time is spent staring at a computer screen. During the day, I am usually programming, working to derive insight from large datasets. My skills include <strong>data analysis, visualization, Power BI, SQL</strong> and <strong>engineering problem solving</strong>.</p>
+                    <p>I often work on end-to-end data projects that usually begin from collecting data from manufacturing systems and end with delivering business insight in the form of quality metrics and process improvements.</p>
+                    <p>At night, I create Power BI dashboards and practice SQL challenges on HackerRank. You can take a look at some of my projects below.</p>
+                    <a href="#projects" class="cta-button">View My Projects</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE SECTION -->
+        <section id="experience" class="container">
+            <h2>Professional Experience</h2>
+            <div class="experience-grid">
+                <!-- WOWTEK -->
+                <div class="job-card">
+                    <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Wowtek" class="job-logo">
+                    <div class="job-content">
+                        <h3>SQE GET (Data Analysis Focus)</h3>
+                        <span class="company-name">Wowtek Technologies Pvt Ltd, Chennai</span>
+                        <span class="job-date">May 2024 - Present</span>
+                        <ul class="job-bullets">
+                            <li>Analyzed 500+ customer complaint datasets monthly, reducing issue resolution time by <strong>30%</strong></li>
+                            <li>Created Power BI dashboards improving quality metrics visibility by <strong>40%</strong></li>
+                            <li>Generated 8D reports achieving <strong>100% customer issue closure tracking</strong></li>
+                            <li>Managed 200+ compliance cases with real-time tracking systems</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- BHARAT FIH -->
+                <div class="job-card">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Bharat FIH" class="job-logo">
+                    <div class="job-content">
+                        <h3>LVI NPI OPM Engineer</h3>
+                        <span class="company-name">Bharat FIH (Foxconn), Chennai</span>
+                        <span class="job-date">Feb 2025 - Present</span>
+                        <ul class="job-bullets">
+                            <li>Processed RMA data with <strong>95% accuracy</strong> in disposal tracking</li>
+                            <li>Identified process gaps using data insights for corrective actions</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section id="projects" class="container">
+            <h2>Featured Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image"><i class="fas fa-credit-card"></i></div>
+                    <div class="project-content">
+                        <h3>Credit Card Business Performance</h3>
+                        <div class="project-tech">SQL • Excel • BI</div>
+                        <p>Mumbai <strong>34.6%</strong> business share, Delhi <strong>69%</strong> premium cards. Proposed <strong>25% revenue growth</strong> strategy.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image"><i class="fas fa-tachometer-alt"></i></div>
+                    <div class="project-content">
+                        <h3>Superstore Sales Dashboard</h3>
+                        <div class="project-tech">Power BI • DAX</div>
+                        <p>Interactive dashboard tracking sales KPIs, order counts, delivery analytics with slicers and charts.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS WITH PROGRESS BARS -->
+        <section id="skills" class="container">
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-item" data-progress="92">
+                    <div class="skill-header">
+                        <span class="skill-name">SQL</span>
+                        <span>HackerRank Certified</span>
+                    </div>
+                    <div class="skill-bar"><div class="skill-progress"></div></div>
+                </div>
+                <div class="skill-item" data-progress="90">
+                    <div class="skill-header">
+                        <span class="skill-name">Power BI</span>
+                        <span>DAX • Power Query</span>
+                    </div>
+                    <div class="skill-bar"><div class="skill-progress"></div></div>
+                </div>
+                <div class="skill-item" data-progress="88">
+                    <div class="skill-header">
+                        <span class="skill-name">Excel</span>
+                        <span>Advanced</span>
+                    </div>
+                    <div class="skill-bar"><div class="skill-progress"></div></div>
+                </div>
+                <div class="skill-item" data-progress="85">
+                    <div class="skill-header">
+                        <span class="skill-name">Python</span>
+                        <span>Basics</span>
+                    </div>
+                    <div class="skill-bar"><div class="skill-progress"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="container">
+            <h2>Get In Touch</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <i class="fas fa-phone contact-icon"></i>
+                    <h3>Phone</h3>
+                    <p>+91 6309864109</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-envelope contact-icon"></i>
+                    <h3>Email</h3>
+                    <p>namrathapandilla@gmail.com</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt contact-icon"></i>
+                    <h3>Location</h3>
+                    <p>Chennai, Tamil Nadu<br>India</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer style="text-align: center; padding: 40px; color: var(--secondary); border-top: 1px solid rgba(255,255,255,0.1);">
+            © 2026 Namratha Pandilla. Built for Impact. | Chennai, India
+        </footer>
+    </div>
+
+    <script>
+        // LOADING ANIMATION
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').style.opacity = '0';
+                setTimeout(() => document.getElementById('loader').style.display = 'none', 500);
+            }, 1500);
+        });
+
+        // PARTICLES
+        particlesJS('particles-js', {
+            particles: { 
+                number: { value: 60 }, 
+                color: { value: ['#00d4ff','#667eea','#f093fb'] },
+                shape: { type: 'circle' }, 
+                opacity: { value: 0.4 }, 
+                size: { value: 3 },
+                line_linked: { enable: true, distance: 150, color: '#ffffff', opacity: 0.2 },
+                move: { enable: true, speed: 2 } 
+            },
+            interactivity: { 
+                events: { onhover: { enable: true, mode: 'repulse' } } 
+            }
+        });
+
+        // SKILL BARS ANIMATION
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        });
+        document.querySelectorAll('.skill-item').forEach(item => {
+            item.style.setProperty('--progress', item.dataset.progress + '%');
+            observer.observe(item);
+        });
+
+        // SMOOTH SCROLL
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault(); 
+                document.querySelector(a.getAttribute('href')).scrollIntoView({behavior: 'smooth'});
+            });
+        });
+    </script>
+</body>
+</html>
+
+
